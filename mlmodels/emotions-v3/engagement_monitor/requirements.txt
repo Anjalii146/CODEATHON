@@ -1,0 +1,31 @@
+# Core ML frameworks (Apple Silicon optimized)
+torch>=2.1.0                    # PyTorch with MPS support
+torchvision>=0.16.0
+transformers>=4.35.0            # Hugging Face models
+
+# Computer vision
+opencv-python>=4.8.1.78
+mediapipe==0.10.9               # Hardware-accelerated face detection (fixed version for Python 3.9)
+Pillow>=10.1.0
+
+# Scientific computing
+numpy>=1.24.0,<2.0.0           # Compatibility with other packages
+scipy>=1.11.0
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+tqdm>=4.66.1
+
+# Optional: API server
+fastapi>=0.104.0
+uvicorn>=0.24.0
+python-multipart>=0.0.6
+
+# Optional: Performance monitoring
+psutil>=5.9.6
+
+# Development
+pytest>=7.4.3
+black>=23.11.0
+flake8>=6.1.0
