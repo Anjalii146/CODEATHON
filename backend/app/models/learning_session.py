@@ -1,5 +1,6 @@
 from sqlalchemy import Column, String, DateTime, JSON, Integer, Float, Enum as SQLEnum, ForeignKey
-from sqlalchemy.dialects.postgresql import UUID, JSONB
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import JSON
 from sqlalchemy.orm import relationship
 from app.core.database import Base
 from datetime import datetime
@@ -27,7 +28,7 @@ class LearningSession(Base):
     type = Column(SQLEnum(SessionType))
     title = Column(String)
     preview = Column(String, nullable=True)
-    content_data = Column(JSONB)  # Slides, images, quiz questions
+    content_data = Column(JSON)  # Slides, images, quiz questions
     
     status = Column(SQLEnum(SessionStatus), default=SessionStatus.active)
     

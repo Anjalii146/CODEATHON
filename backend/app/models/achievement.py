@@ -1,5 +1,6 @@
 from sqlalchemy import Column, String, Enum as SQLEnum, ForeignKey, DateTime, Float
-from sqlalchemy.dialects.postgresql import UUID, JSONB
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import JSON
 from sqlalchemy.orm import relationship
 from app.core.database import Base
 from datetime import datetime
@@ -20,7 +21,7 @@ class Achievement(Base):
     description = Column(String)
     icon = Column(String)  # Trophy color/type
     category = Column(SQLEnum(AchievementCategory))
-    requirement = Column(JSONB)  # {type: "session_count", value: 5}
+    requirement = Column(JSON)  # {type: "session_count", value: 5}
     
     # Relationship
     user_achievements = relationship("UserAchievement", back_populates="achievement", cascade="all, delete-orphan")

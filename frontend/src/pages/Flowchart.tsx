@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Logo from "@/components/Logo";
@@ -16,7 +16,8 @@ import { ThemeToggleButton } from "@/components/ThemeToggleButton";
 import api from "@/lib/api";
 
 const Flowchart = () => {
-  const [topic, setTopic] = useState("");
+  const [searchParams] = useSearchParams();
+  const [topic, setTopic] = useState(searchParams.get("topic") || "");
   const [isLoading, setIsLoading] = useState(false);
 
   // Dynamic State
@@ -24,21 +25,34 @@ const Flowchart = () => {
   const [notes, setNotes] = useState([]);
   const [summary, setSummary] = useState("Enter a topic to generate a flowchart.");
 
-  const handleGenerate = async () => {
-    if (!topic) return;
+  const handleGenerate = async (queryText?: string) => {
+    const textToSearch = queryText || topic;
+    if (!textToSearch) return;
+
     setIsLoading(true);
     try {
-      const res = await api.post("/learn/flowchart", { topic });
+      const res = await api.post("/learn/flowchart", { topic: textToSearch });
       setNodes(res.data.nodes);
       setNotes(res.data.notes);
       setSummary(res.data.summary);
     } catch (e) {
       console.error("Failed to generate flowchart", e);
-      alert("Failed. Please try again.");
+      // Don't alert on auto-load to avoid popup spam
+      if (!queryText) alert("Failed. Please try again.");
     } finally {
       setIsLoading(false);
     }
   };
+
+  // Auto-generate if topic is in URL
+  useEffect(() => {
+    const topicParam = searchParams.get("topic");
+    if (topicParam && topicParam !== topic) {
+      setTopic(topicParam);
+      handleGenerate(topicParam);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   // Helper to render dynamic nodes (replacing hardcoded structure)
   // For simplicity, we might just render levels or a list if visualisation library isn't fully set up,
@@ -122,66 +136,49 @@ const Flowchart = () => {
             </div>
           </div>
 
-          {/* Simple Flowchart Visualization */}
-          <div className="bg-card rounded-2xl border border-border p-8 min-h-[500px]">
-            <div className="flex flex-col items-center">
-              {/* Root Node */}
-              <div className="bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold shadow-lg">
-                Photosynthesis
-              </div>
-
-              {/* Connector */}
-              <div className="w-0.5 h-8 bg-border" />
-
-              {/* Level 1 Nodes */}
-              <div className="flex items-start gap-16">
-                <div className="flex flex-col items-center">
-                  <div className="bg-card border-2 border-primary px-5 py-2.5 rounded-xl font-medium text-foreground">
-                    Light Reactions
-                  </div>
-                  <div className="w-0.5 h-6 bg-border" />
-                  <div className="flex gap-4">
-                    <div className="bg-accent text-accent-foreground px-4 py-2 rounded-lg text-sm">
-                      Thylakoid
+          {/* Flowchart Visualization */}
+          <div className="bg-card rounded-2xl border border-border p-8 min-h-[500px] flex justify-center">
+            {nodes.length > 0 ? (
+              <div className="space-y-8 w-full max-w-3xl">
+                {/* Render Root */}
+                {nodes.filter((n: any) => n.type === 'root').map((root: any) => (
+                  <div key={root.id} className="flex flex-col items-center">
+                    <div className="bg-primary text-primary-foreground px-8 py-4 rounded-xl font-bold text-xl shadow-lg border-4 border-primary/20">
+                      {root.label}
                     </div>
-                    <div className="bg-accent text-accent-foreground px-4 py-2 rounded-lg text-sm">
-                      ATP
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-center">
-                  <div className="bg-card border-2 border-primary px-5 py-2.5 rounded-xl font-medium text-foreground">
-                    Dark Reactions
-                  </div>
-                  <div className="w-0.5 h-6 bg-border" />
-                  <div className="flex gap-4">
-                    <div className="bg-accent text-accent-foreground px-4 py-2 rounded-lg text-sm">
-                      Calvin Cycle
-                    </div>
-                    <div className="bg-accent text-accent-foreground px-4 py-2 rounded-lg text-sm">
-                      Glucose
+                    {/* Render Children of Root */}
+                    <div className="w-1 h-8 bg-border my-2" />
+                    <div className="flex flex-wrap gap-8 justify-center">
+                      {nodes.filter((n: any) => n.parent === root.id).map((child: any) => (
+                        <div key={child.id} className="flex flex-col items-center">
+                          <div className="bg-card border-2 border-primary/50 px-6 py-3 rounded-xl font-semibold text-foreground shadow-sm">
+                            {child.label}
+                          </div>
+                          {/* Render Leafs */}
+                          {nodes.filter((n: any) => n.parent === child.id).length > 0 && (
+                            <>
+                              <div className="w-0.5 h-6 bg-border my-1" />
+                              <div className="flex flex-wrap gap-2 justify-center">
+                                {nodes.filter((n: any) => n.parent === child.id).map((leaf: any) => (
+                                  <div key={leaf.id} className="bg-accent text-accent-foreground px-3 py-1.5 rounded-lg text-sm border border-border/50">
+                                    {leaf.label}
+                                  </div>
+                                ))}
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      ))}
                     </div>
                   </div>
-                </div>
+                ))}
               </div>
-            </div>
-
-            {/* Legend */}
-            <div className="mt-12 flex items-center justify-center gap-6 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 bg-primary rounded" />
-                <span>Main Topic</span>
+            ) : (
+              <div className="flex flex-col items-center justify-center h-full text-muted-foreground opacity-50">
+                <Sparkles className="w-12 h-12 mb-4" />
+                <p>Enter a topic above to generate a visual map</p>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 border-2 border-primary rounded" />
-                <span>Sub Topics</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 bg-accent rounded" />
-                <span>Details</span>
-              </div>
-            </div>
+            )}
           </div>
         </div>
 

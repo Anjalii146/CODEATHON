@@ -1,5 +1,6 @@
 from sqlalchemy import Column, Integer, Boolean, ForeignKey, Float
-from sqlalchemy.dialects.postgresql import UUID, JSONB
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import JSON
 from sqlalchemy.orm import relationship
 from app.core.database import Base
 import uuid
@@ -12,7 +13,7 @@ class QuizProgress(Base):
     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True)
     
     current_question_index = Column(Integer, default=0)
-    answers = Column(JSONB, default=list)  # [{question_id, user_answer, is_correct, timestamp}]
+    answers = Column(JSON, default=list)  # [{question_id, user_answer, is_correct, timestamp}]
     score = Column(Integer, default=0)
     total_questions = Column(Integer, default=0)
     completed = Column(Boolean, default=False)

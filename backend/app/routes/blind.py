@@ -15,6 +15,7 @@ import uuid
 import asyncio
 import json
 import os
+import logging
 from datetime import datetime
 import base64
 from google import genai
@@ -25,15 +26,30 @@ router = APIRouter()
 from app.core.config import settings
 
 # --- Gemini Live Configuration ---
-# User requested Vertex AI instead of API Key
+# Updated to support both Vertex AI and Gemini API Key
 PROJECT_ID = settings.PROJECT_ID
 LOCATION = settings.LOCATION
+API_KEY = settings.GEMINI_API_KEY
 
-if not PROJECT_ID:
-    print("❌ CRITICAL ERROR: PROJECT_ID is missing for Vertex AI!")
-    print("👉 Please add PROJECT_ID=your-project-id to your backend/.env file")
-    client = None
-else:
+client = None
+
+if API_KEY:
+    print(f"✅ Gemini Live: Using Gemini API Key: {API_KEY[:4]}...{API_KEY[-4:]}")
+    try:
+        # Debug: Print the exact import being used
+        print(f"DEBUG: genai module: {genai}")
+        
+        client = genai.Client(
+            api_key=API_KEY,
+            http_options=HttpOptions(api_version="v1alpha") 
+        )
+        print("✅ Gemini Client initialized successfully with API Key")
+    except Exception as e:
+        print(f"❌ Failed to initialize Gemini Client with API Key: {e}")
+        import traceback
+        traceback.print_exc()
+
+elif PROJECT_ID:
     print(f"✅ Gemini Live: Using Vertex AI (Project: {PROJECT_ID}, Location: {LOCATION})")
     try:
         client = genai.Client(
@@ -44,14 +60,25 @@ else:
         )
     except Exception as e:
         print(f"❌ Failed to initialize Vertex AI Client: {e}")
-        client = None
 
-# Using the correct model ID for Vertex AI Live Preview
-MODEL = "gemini-2.0-flash-live-preview-04-09"
+else:
+    print("❌ CRITICAL ERROR: Neither GEMINI_API_KEY nor PROJECT_ID found!")
+    print("👉 Please add GEMINI_API_KEY or PROJECT_ID to your backend/.env file")
+
+
+# Using the correct model ID for Gemini API (Public Preview)
+MODEL = "models/gemini-2.5-flash-preview-04-17-2025-audio-preview"
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+file_handler = logging.FileHandler("blind_debug.log")
+logger.addHandler(file_handler)
 
 @router.websocket("/blind/live")
 async def blind_live_endpoint(websocket: WebSocket):
     await websocket.accept()
+    logger.info("🔌 WebSocket connection accepted")
     print("🔌 WebSocket connected: /blind/live")
     
     # Create database session manually for WebSocket context
@@ -145,8 +172,12 @@ async def blind_live_endpoint(websocket: WebSocket):
             await asyncio.gather(receive_from_client(), receive_from_gemini())
     
     except Exception as e:
-        print(f"❌ WebSocket Global Error: {e}")
+        logger.error(f"❌ WebSocket Global Error: {e}")
+        # Write to separate debug log for immediate visibility
+        with open("blind_error.log", "a") as f:
+            f.write(f"Error: {str(e)}\n")
     finally:
+        logger.info("🔌 WebSocket connection closed")
         db.close()
         try:
             await websocket.close()

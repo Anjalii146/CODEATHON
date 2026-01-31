@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     PROJECT_ID: Optional[str] = None
     LOCATION: str = "us-central1"
     GOOGLE_API_KEY: Optional[str] = None
+    GEMINI_API_KEY: Optional[str] = None
     
     # 3D Generation
     MESHY_API_KEY: Optional[str] = None

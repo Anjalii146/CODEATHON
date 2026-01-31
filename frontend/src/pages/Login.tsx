@@ -18,6 +18,40 @@ const Login = () => {
     password: "",
   });
 
+  const handleDemoTeacher = () => {
+    // Set mock teacher session
+    auth.setSession("mock-teacher-token", {
+      id: "demo-teacher-id",
+      name: "Demo Teacher",
+      type: "teacher",
+      role: "teacher"
+    });
+
+    toast({
+      title: "Demo Mode Activated",
+      description: "Welcome to the Teacher Dashboard Demo!",
+    });
+
+    navigate("/teacher-dashboard");
+  };
+
+  const handleDemoDeaf = () => {
+    // Set mock deaf user session
+    auth.setSession("mock-deaf-token", {
+      id: "demo-deaf-id",
+      name: "Demo Deaf User",
+      type: "deaf",
+      role: "student"
+    });
+
+    toast({
+      title: "Demo Mode Activated",
+      description: "Welcome to the Deaf Dashboard Demo!",
+    });
+
+    navigate("/deaf-dashboard");
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
@@ -141,6 +175,36 @@ const Login = () => {
                 "Sign In"
               )}
             </Button>
+
+            <div className="relative my-4">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">
+                  Or continue with
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={handleDemoTeacher}
+              >
+                👩‍🏫 Demo Teacher Access
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={handleDemoDeaf}
+              >
+                🧏 Demo Deaf User Access
+              </Button>
+            </div>
 
             <p className="text-center text-muted-foreground">
               Don't have an account?{" "}

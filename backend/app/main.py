@@ -47,9 +47,9 @@ app.include_router(upload.router, prefix="/api")
 
 # CORS Configuration
 origins = [
+    "http://localhost:3001",  # Current frontend port
     "http://localhost:5173",  # React Frontend (Vite default)
     "http://localhost:3000",
-    "http://localhost:3001",
     "http://127.0.0.1:3000",  # Frontend running via Python HTTP Server
     "http://localhost:8080",
     "http://localhost:8081",

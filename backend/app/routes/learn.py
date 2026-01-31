@@ -677,3 +677,47 @@ Strict JSON output:
     except Exception as e:
         logger.error(f"Video analysis failed: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+@router.post("/learn/flowchart")
+async def generate_flowchart_endpoint(req: FlowchartRequest):
+    """
+    Generate a flowchart for a topic using Gemini.
+    """
+    try:
+        prompt = f"""
+        Create a hierarchical flowchart for the topic: "{req.topic}".
+        Output strictly in JSON format with the following structure:
+        {{
+            "summary": "Brief 2-sentence summary of the topic.",
+            "nodes": [
+                {{"id": 1, "label": "Main Topic", "type": "root"}},
+                {{"id": 2, "label": "Subtopic 1", "parent": 1, "type": "child"}},
+                {{"id": 3, "label": "Detail A", "parent": 2, "type": "leaf"}}
+            ],
+            "notes": [
+                {{"id": 1, "title": "Key Concept", "content": "Important detail..."}}
+            ]
+        }}
+        Ensure the flowchart has at least 3 levels and covers key concepts.
+        Do not use markdown formatting (no ```json). Just the raw JSON.
+        """
+        
+        response_text = await vertex_service.generate_text(prompt)
+        
+        # Clean response if it contains markdown
+        clean_text = response_text.replace("```json", "").replace("```", "").strip()
+        
+        data = json.loads(clean_text)
+        return data
+
+    except Exception as e:
+        logger.error(f"Flowchart generation failed: {e}")
+        # Return mock data on failure to prevent crash
+        return {
+            "summary": f"Could not generate flowchart for {req.topic}. Please try again.",
+            "nodes": [
+                {"id": 1, "label": req.topic, "type": "root"},
+                {"id": 2, "label": "Error generating details", "parent": 1, "type": "child"}
+            ],
+            "notes": []
+        }

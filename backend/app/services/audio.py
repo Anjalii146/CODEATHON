@@ -135,7 +135,14 @@ class AudioService:
             return None
 
     async def speech_to_text(self, audio_bytes: bytes, language_hint: str = None):
-        """Transcribe audio with automatic language detection and multilingual support"""
-        return {"text": "STT Disabled", "language": "unknown", "error": "Whisper is disabled"}
+        """
+        STT is handled by browser Web Speech API on frontend.
+        This backend endpoint is kept for compatibility.
+        """
+        return {
+            "text": "", 
+            "language": "en", 
+            "note": "Using browser-based speech recognition"
+        }
 
 audio_service = AudioService()
