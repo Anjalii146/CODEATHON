@@ -1,0 +1,316 @@
+[
+    {
+        "topic": "Photosynthesis",
+        "url": "https://www.youtube.com/watch?v=D1Ymc311XS8",
+        "video_url": "https://www.youtube.com/watch?v=D1Ymc311XS8",
+        "transcript": "00:00:11 - Hey there, it's a lovely Sunny day today. So I came down for a sun bath. Trees and plants make our food from sunlight through a process called Photosynthesis. \n\n00:01:02 - 'Photo' is Greek for Light and 'Synthesis' means 'Putting together'. Plants use sunlight, water and carbon dioxide to make food. They breathe through tiny openings called Stomata in their leaves, taking in carbon dioxide and giving out oxygen. \n\n00:01:54 - Water and nutrients are absorbed by roots. Leaves contain tiny pigments called Chloroplasts. These turn CO2, water, and sunlight into sugar (food) and oxygen. Chlorophyll is the green pigment found in these chloroplasts. \n\n00:03:00 - Plants are the 'Lungs of the world' as they provide the oxygen humans breathe. Chlorophyll also makes the plant look green!",
+        "quiz": [
+            {
+                "question": "What are the three main ingredients plants need for photosynthesis?",
+                "options": [
+                    "Sunlight, Water, and Oxygen",
+                    "Sunlight, Water, and Carbon Dioxide",
+                    "Soil, Water, and Sugar",
+                    "Sunlight, Oxygen, and Sugar"
+                ],
+                "correct": 1,
+                "explanation": "Plants need sunlight, water from the roots, and carbon dioxide from the air to perform photosynthesis."
+            },
+            {
+                "question": "What does the Greek word 'Synthesis' mean?",
+                "options": [
+                    "Light",
+                    "Putting together",
+                    "Breathing",
+                    "Green color"
+                ],
+                "correct": 1,
+                "explanation": "As explained in the video, 'Photo' means light and 'Synthesis' means 'Putting together'."
+            },
+            {
+                "question": "What are the tiny openings in leaves called?",
+                "options": [
+                    "Pores",
+                    "Chloroplasts",
+                    "Stomata",
+                    "Roots"
+                ],
+                "correct": 2,
+                "explanation": "Plants take in carbon dioxide through tiny openings in their leaves called Stomata."
+            },
+            {
+                "question": "In which part of the plant cell does photosynthesis take place?",
+                "options": [
+                    "Nucleus",
+                    "Mitochondria",
+                    "Chloroplasts",
+                    "Vacuole"
+                ],
+                "correct": 2,
+                "explanation": "Chloroplasts are the 'engine rooms' where the actual process of making food happens."
+            },
+            {
+                "question": "What is the green pigment that absorbs light energy called?",
+                "options": [
+                    "Melanin",
+                    "Hemoglobin",
+                    "Chlorophyll",
+                    "Starch"
+                ],
+                "correct": 2,
+                "explanation": "Chlorophyll is the green pigment found in chloroplasts that absorbs sunlight."
+            },
+            {
+                "question": "What are the two main products of photosynthesis?",
+                "options": [
+                    "Water and Oxygen",
+                    "Sugar (food) and Carbon Dioxide",
+                    "Sugar (food) and Oxygen",
+                    "Sunlight and Water"
+                ],
+                "correct": 2,
+                "explanation": "Photosynthesis turns CO2 and water into Sugar (glucose) for the plant and Oxygen which is released into the air."
+            },
+            {
+                "question": "Why are plants known as the 'Lungs of the world'?",
+                "options": [
+                    "Because they look like lungs",
+                    "Because they take in oxygen",
+                    "Because they give out oxygen that humans breathe",
+                    "Because they live for a long time"
+                ],
+                "correct": 2,
+                "explanation": "By taking in carbon dioxide and releasing oxygen, plants provide the air we need to survive."
+            }
+        ],
+        "slides": [
+            {
+                "title": "Welcome to Photosynthesis",
+                "content": "Ever wondered how plants eat without a mouth? They use a magical process called Photosynthesis! The name comes from 'Photo' (Light) and 'Synthesis' (Putting together)."
+            },
+            {
+                "title": "The Raw Materials",
+                "content": "To cook their food, plants need three things:\n1. Sunlight: Energy from the sun.\n2. Water: Absorbed from the soil by roots.\n3.Carbon Dioxide: Breathed in from the air."
+            },
+            {
+                "title": "The Tiny Windows",
+                "content": "Plants don't have noses, but they have 'Stomata'. These are tiny openings in the leaves that let carbon dioxide in and oxygen out."
+            },
+            {
+                "title": "The Engine Rooms",
+                "content": "Inside the leaves are 'Chloroplasts' - the engine rooms of the cell. They contain 'Chlorophyll', a green pigment that captures sunlight and gives plants their color."
+            },
+            {
+                "title": "The Chemical Reaction",
+                "content": "In the chloroplasts, the plant uses solar energy to turn Water and CO2 into Sugar (its food) and Oxygen (which we breathe)!"
+            },
+            {
+                "title": "Lungs of the World",
+                "content": "Because plants release oxygen and clean the air of carbon dioxide, they are called the 'Lungs of the World'. Without them, we couldn't breathe!"
+            }
+        ]
+    },
+    {
+        "topic": "Machine Learning & AI Dictionary",
+        "url": "https://www.youtube.com/watch?v=PcbuKRNtCUc",
+        "video_url": "https://www.youtube.com/watch?v=PcbuKRNtCUc",
+        "transcript": "00:00:00 - Learn about all the most important terms and concepts related to machine learning and AI. In this course, Vladimir from Touring Time Machine will give quick and simple explanations with animations for all the machine learning concepts you need to know.\n\n00:00:31 - Variance is a statistical measure of the dispersion of a set of values. Unsupervised learning is a type of machine learning where the algorithm learns from unlabelled data, often used for clustering or anomaly detection.\n\n00:01:05 - Time series analysis is the study of temporal data for forecasting. Transfer learning applies knowledge from one task to a related one. Gradient descent is an optimization algorithm used to find the local minimum of a function.\n\n00:02:02 - Sentiment analysis uses NLP to categorize opinions in text. Regression models relationships between variables. Regularization prevents overfitting by adding a penalty term to the loss function.\n\n00:02:54 - Logistic regression is for binary classification. Reinforcement learning involves an agent making decisions in an environment to achieve a goal. Decision trees split data along feature values.\n\n00:03:41 - Random forest is an ensemble of multiple decision trees. Principal component analysis (PCA) is a dimensionality reduction technique that transforms variables into uncorrelated sets.\n\n00:11:30 - Back propagation is an optimization algorithm used to minimize the loss function by adjusting weights, fundamental to training artificial neural networks.\n\n00:23:26 - An Artificial Neural Network is a system inspired by biological brains, capable of learning complex patterns using layers of artificial neurons.",
+        "quiz": [
+            {
+                "question": "What is the primary purpose of Gradient Descent?",
+                "options": [
+                    "To increase error",
+                    "To find the local minimum of a loss function",
+                    "To label data",
+                    "To delete outliers"
+                ],
+                "correct": 1,
+                "explanation": "Gradient descent is an optimization algorithm used to iteratively adjust parameters to minimize error."
+            },
+            {
+                "question": "Which technique is specifically used to prevent overfitting?",
+                "options": [
+                    "Overfitting",
+                    "Clustering",
+                    "Regularization",
+                    "Inference"
+                ],
+                "correct": 2,
+                "explanation": "Regularization adds a penalty term for complexity, preventing the model from just 'memorizing' data."
+            },
+            {
+                "question": "What is 'Unsupervised Learning' typically used for?",
+                "options": [
+                    "Predicting specific price values",
+                    "Clustering and anomaly detection",
+                    "Image classification with labels",
+                    "Speech recognition"
+                ],
+                "correct": 1,
+                "explanation": "Unsupervised learning works on unlabeled data to find hidden patterns or groups (clusters)."
+            },
+            {
+                "question": "What is 'Transfer Learning'?",
+                "options": [
+                    "Moving data from one server to another",
+                    "Applying knowledge from one task to a related one",
+                    "A way to delete old models",
+                    "Training a model from scratch"
+                ],
+                "correct": 1,
+                "explanation": "Transfer learning allows us to take a pre-trained model and fine-tune it for a new but similar problem."
+            },
+            {
+                "question": "What is the core idea behind Reinforcement Learning?",
+                "options": [
+                    "Following human-labeled examples",
+                    "Learning through trial and error with rewards",
+                    "Sorting data into categories",
+                    "Predicting the stock market"
+                ],
+                "correct": 1,
+                "explanation": "In reinforcement learning, an agent learns to make decisions by receiving rewards or penalties."
+            },
+            {
+                "question": "What are Artificial Neural Networks (ANNs) inspired by?",
+                "options": [
+                    "Computer hardware",
+                    "The biological human brain",
+                    "Mathematical equations only",
+                    "Social networks"
+                ],
+                "correct": 1,
+                "explanation": "ANNs are systems inspired by biological neural networks, using layers of interconnected 'neurons'."
+            },
+            {
+                "question": "Which algorithm is fundamental for training neural networks by adjusting weights?",
+                "options": [
+                    "Random Forest",
+                    "Back-propagation",
+                    "PCA",
+                    "Decision Trees"
+                ],
+                "correct": 1,
+                "explanation": "Back-propagation is the key algorithm used to update weights in a neural network to minimize loss."
+            }
+        ],
+        "slides": [
+            {
+                "title": "The AI Dictionary",
+                "content": "Artificial Intelligence can seem complex, but it's built on a few core concepts. Let's break down the must-know terms!"
+            },
+            {
+                "title": "Learning Styles",
+                "content": "Supervised: Learning from labeled data.\nUnsupervised: Finding clusters in unlabeled data.\nReinforcement: Learning via rewards and penalties."
+            },
+            {
+                "title": "Refining the Model",
+                "content": "Gradient Descent: The 'compass' that helps models find the path to minimum error.\nRegularization: The 'safety brake' that prevents models from overfitting (memorizing)."
+            },
+            {
+                "title": "Smart Structures",
+                "content": "Decision Trees: Logic-based paths (If-Then).\nRandom Forest: An ensemble of many trees for better accuracy.\nNeural Networks: Layers of digital neurons inspired by the brain."
+            },
+            {
+                "title": "Transfer & Vision",
+                "content": "Transfer Learning: Why start from scratch? Use an existing model's knowledge for a new task.\nSentiment Analysis: Using NLP to understand the 'mood' of a text."
+            },
+            {
+                "title": "How it Scales",
+                "content": "Dimensionality Reduction (PCA): Simplifying complex data without losing essential info.\nBack-propagation: The process of learning from mistakes to improve neural network accuracy."
+            }
+        ]
+    },
+    {
+        "topic": "Chloroplast",
+        "url": "",
+        "video_url": "",
+        "transcript": "Chloroplasts are the food producers of the cell. They are only found in plant cells and some protists like algae. Animal cells do not have chloroplasts. Chloroplasts work to convert light energy of the Sun into sugars that can be used by cells. The entire process is called photosynthesis and it all depends on the little green chlorophyll molecules in each chloroplast.",
+        "quiz": [
+            {
+                "question": "What is the primary function of a chloroplast?",
+                "options": [
+                    "To generate waste",
+                    "To produce food via photosynthesis",
+                    "To protect the nucleus",
+                    "To help the cell move"
+                ],
+                "correct": 1,
+                "explanation": "Chloroplasts convert sunlight into chemical energy (sugar) through photosynthesis."
+            },
+            {
+                "question": "Which specific pigment inside chloroplasts captures sunlight?",
+                "options": [
+                    "Melanin",
+                    "Chlorophyll",
+                    "Hemoglobin",
+                    "Carotene"
+                ],
+                "correct": 1,
+                "explanation": "Chlorophyll is the green pigment responsible for absorbing light energy for photosynthesis."
+            }
+        ],
+        "slides": [
+            {
+                "title": "What is a Chloroplast?",
+                "content": "Chloroplasts are specialized organelles found in plant and algal cells. Their main role is to conduct photosynthesis, where they capture the energy from sunlight and convert it into food (sugar) for the plant."
+            },
+            {
+                "title": "Why are they Green?",
+                "content": "They contain a green pigment called chlorophyll. This pigment is essential because it absorbs the light energy needed for the chemical reaction of photosynthesis to occur."
+            },
+            {
+                "title": "Plant Cells Only",
+                "content": "While plants have chloroplasts to make their own food, humans and animals do not. That's why we have to eat plants or other animals to get our energy!"
+            }
+        ]
+    },
+    {
+        "topic": "Digestive System",
+        "url": "https://www.youtube.com/watch?v=Og5xAdC8EUI",
+        "video_url": "https://www.youtube.com/watch?v=Og5xAdC8EUI",
+        "transcript": "00:00:06 - Across the whole planet,\n00:00:07 - humans eat on average between one and 2.7 kilograms of food a day.\n00:00:13 - That's over 365 kilograms a year per person,\n00:00:17 - and more than 28,800 kilograms over the course of a lifetime.\n00:00:23 - And every last scrap makes its way through the digestive system.\n00:00:27 - Comprised of ten organs covering nine meters,\n00:00:30 - and containing over 20 specialized cell types,\n00:00:33 - this is one of the most diverse and complicated systems in the human body.\n00:00:38 - Its parts continuously work in unison to fulfill a singular task:\n00:00:42 - transforming the raw materials of your food\n00:00:45 - into the nutrients and energy that keep you alive.\n00:00:48 - Spanning the entire length of your torso,\n00:00:51 - the digestive system has four main components.\n00:00:54 - First, there's the gastrointestinal tract,\n00:00:57 - a twisting channel that transports your food\n00:00:59 - and has an internal surface area of between 30 and 40 square meters,\n00:01:05 - enough to cover half a badminton court.\n00:01:08 - Second, there's the pancreas, gallbladder, and liver,\n00:01:11 - a trio of organs that break down food using an array of special juices.\n00:01:16 - Third, the body's enzymes, hormones, nerves, and blood\n00:01:20 - all work together to break down food,\n00:01:23 - modulate the digestive process,\n00:01:25 - and deliver its final products.\n00:01:27 - Finally, there's the mesentery,\n00:01:29 - a large stretch of tissue that supports\n00:01:32 - and positions all your digestive organs in the abdomen, enabling them to do their jobs.\n00:01:37 - The digestive process begins before food even hits your tongue.\n00:01:42 - Anticipating a tasty morsel,\n00:01:44 - glands in your mouth start to pump out saliva.\n00:01:47 - We produce about 1.5 liters of this liquid each day.\n00:01:52 - Once inside your mouth,\n00:01:53 - chewing combines with the sloshing saliva\n00:01:56 - to turn food into a moist lump called the bolus.\n00:02:00 - Enzymes present in the saliva break down any starch.\n00:02:04 - Then, your food finds itself\n00:02:06 - at the rim of a 25-centimeter-long tube called the esophagus,\n00:02:10 - down which it must plunge to reach the stomach.\n00:02:14 - Nerves in the surrounding esophageal tissue\n00:02:16 - sense the bolus's presence and trigger peristalsis (muscular contractions).\n00:02:23 - That propels the food into the stomach,\n00:02:25 - where it's left at the mercy of the muscular stomach walls.\n00:02:32 - Hormones trigger the release of acids\n00:02:37 - and enzyme-rich juices from the stomach wall\n00:02:39 - that start to dissolve the food and break down its proteins.\n00:02:43 - These hormones also alert the pancreas, liver, and gallbladder\n00:02:49 - to produce digestive juices and transfer bile to digest fat.\n00:02:56 - After three hours inside the stomach,\n00:02:58 - the once shapely bolus is now a frothy liquid called chyme,\n00:03:02 - and it's ready to move into the small intestine.\n00:03:05 - The liver sends bile to the gallbladder,\n00:03:08 - which secretes it into the first portion of the small intestine called the duodenum.\n00:03:14 - Here, it dissolves the fats floating in the slurry of chyme.\n00:03:22 - Enzyme-rich juices break the fat molecules down into fatty acids\n00:03:29 - and glycerol for easier absorption into the body.\n00:03:33 - The enzymes also carry out the final deconstruction\n00:03:35 - of proteins into amino acids and carbohydrates into glucose.\n00:03:40 - This happens in the small intestine's lower regions, the jejunum and ileum,\n00:03:45 - which are coated in millions of tiny projections called villi.\n00:03:49 - These create a huge surface area to maximize molecule absorption.\n00:03:56 - The blood takes them on the final leg of their journey\n00:03:59 - to feed the body's organs and tissues.\n00:04:02 - But it's not over quite yet.\n00:04:04 - Leftover fiber, water, and dead cells\n00:04:06 - make it into the large intestine, also known as the colon.\n00:04:13 - The body drains out most of the remaining fluid through the intestinal wall.\n00:04:17 - What's left is a soft mass called stool.\n00:04:20 - The colon squeezes this byproduct into a pouch called the rectum.\n00:04:29 - Waste exits through the anus\n00:04:32 - and the food's long journey,\n00:04:33 - typically lasting between 30 and 40 hours, is finally complete.",
+        "quiz": [
+            {
+                "question": "Where does digestion begin?",
+                "options": [
+                    "Stomach",
+                    "Mouth",
+                    "Intestine",
+                    "Liver"
+                ],
+                "correct": 1,
+                "explanation": "Digestion starts in the mouth where food is chewed and mixed with saliva."
+            },
+            {
+                "question": "Which organ absorbs nutrients?",
+                "options": [
+                    "Stomach",
+                    "Large intestine",
+                    "Small intestine",
+                    "Esophagus"
+                ],
+                "correct": 2,
+                "explanation": "The small intestine absorbs nutrients into the bloodstream."
+            }
+        ],
+        "slides": [
+            {
+                "title": "What is Digestion?",
+                "content": "Digestion is the process of breaking food into nutrients that the body can use. It involves ten organs and 20 specialized cell types!"
+            },
+            {
+                "title": "The Four Components",
+                "content": "The system includes: 1. The GI tract channel. 2. The liver, gallbladder, and pancreas trio. 3. Enzymes and hormones. 4. The mesentery supporting tissue."
+            },
+            {
+                "title": "Mouth to Stomach",
+                "content": "It starts with saliva creating a 'bolus'. Food travels down the esophagus via peristalsis to the stomach, where it becomes a liquid called 'chyme'."
+            },
+            {
+                "title": "Absorption and Waste",
+                "content": "The small intestine uses millions of villi to absorb nutrients. The large intestine (colon) recovers water before waste is expelled after a 30-40 hour journey."
+            }
+        ]
+    }
+]

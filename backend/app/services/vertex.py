@@ -46,7 +46,11 @@ class VertexService:
                 contents.append(video_part)
                 
             response = self.text_model.generate_content(contents)
-            return response.text
+            text = response.text
+            # Clean up unnecessary stars and formatting that might leak to the UI
+            if text:
+                text = text.replace("**", "").replace("*", "")
+            return text
         except Exception as e:
             print(f"Error generating text: {e}")
             return "Error generating response."

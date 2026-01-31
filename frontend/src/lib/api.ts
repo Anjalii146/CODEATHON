@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { auth } from './auth';
 
-const API_BASE_URL = 'http://localhost:8001';
+const API_BASE_URL = 'http://localhost:8000';
 
 const api = axios.create({
     baseURL: API_BASE_URL,
@@ -27,11 +27,11 @@ api.interceptors.request.use(
 api.interceptors.response.use(
     (response) => response,
     (error) => {
-        if (error.response?.status === 401) {
-            // Token expired or invalid - logout
-            auth.logout();
-            window.location.href = '/login';
-        }
+        // if (error.response?.status === 401) {
+        //     // Token expired or invalid - logout
+        //     auth.logout();
+        //     window.location.href = '/login';
+        // }
         return Promise.reject(error);
     }
 );

@@ -24,7 +24,7 @@ from pydantic import BaseModel, EmailStr, Field, validator
 import re
 
 class SignupRequest(BaseModel):
-    username: str = Field(..., min_length=3, max_length=50, pattern="^[a-zA-Z0-9_-]+$")
+    username: str = Field(..., min_length=3, max_length=50, pattern="^[a-zA-Z0-9_.-]+$")
     email: EmailStr
     password: str = Field(..., min_length=8, description="Minimum 8 characters")
     full_name: str = Field(..., min_length=1, max_length=100)
@@ -121,9 +121,13 @@ async def signup(request: Request, body: SignupRequest, db: Session = Depends(ge
 @router.post("/login", response_model=UserResponse)
 @limiter.limit("10/minute")
 async def login(request: Request, body: LoginRequest, db: Session = Depends(get_db)):
+    # Normalize input: lowercase and remove spaces for username check
+    query_val = body.username.strip().lower()
+    username_lookup = query_val.replace(" ", "")
+
     # Find user
     user = db.query(User).filter(
-        (User.username == body.username) | (User.email == body.username)
+        (User.username == username_lookup) | (User.email == query_val)
     ).first()
     
     if not user:

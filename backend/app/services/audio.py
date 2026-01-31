@@ -57,28 +57,10 @@ class AudioService:
             'as': 'bn-IN-Wavenet-A',    # Fallback to Bengali
         }
 
-        # Load STT (Whisper - OpenAI Implementation)
-        print(f"DEBUG: resolving STT path: {self.stt_path}")
-        
-        # Check if the path points to a file (small.pt) or directory
-        # If directory, look for small.pt inside
-        self.stt_model_file = self.stt_path
-        if os.path.isdir(self.stt_path):
-             self.stt_model_file = os.path.join(self.stt_path, "small.pt")
+        # Lazy load STT (Whisper - Transformers Implementation)
+        self.stt_model_loaded = False
+        self.stt_pipeline = None
 
-        if os.path.exists(self.stt_model_file):
-            try:
-                import whisper
-                print(f"Loading Whisper Model from: {self.stt_model_file}")
-                # Load the model directly from the .pt file
-                self.stt_model = whisper.load_model(self.stt_model_file, device=self.device)
-                print("✅ STT Model loaded successfully (OpenAI Whisper).")
-            except Exception as e:
-                print(f"❌ Failed to load Whisper model: {e}")
-                self.stt_model = None
-        else:
-            print(f"❌ CRITICAL: Whisper model file not found at: {self.stt_model_file}")
-            self.stt_model = None
         
         # EXPLICIT LANGUAGE SUPPORT - Only these 12 languages are targeted
         self.SUPPORTED_LANGUAGES = {
@@ -158,8 +140,35 @@ class AudioService:
 
     async def speech_to_text(self, audio_bytes: bytes, language_hint: str = None):
         """Transcribe audio with automatic language detection and multilingual support"""
-        if not self.stt_model:
-            return {"text": "STT Model not available", "language": "unknown"}
+        
+        # Lazy load the STT model if not already loaded
+        if not self.stt_model_loaded:
+            if os.path.exists(self.stt_path):
+                try:
+                    from transformers import pipeline
+                    print(f"Lazy loading Whisper Model from: {self.stt_path}...")
+                    
+                    pipe_device = -1
+                    if self.device == "cuda:0":
+                        pipe_device = 0
+                    elif self.device == "mps":
+                        pipe_device = "mps"
+                    
+                    self.stt_pipeline = pipeline(
+                        "automatic-speech-recognition",
+                        model=self.stt_path,
+                        tokenizer=self.stt_path,
+                        device=pipe_device,
+                        torch_dtype=torch.float16 if self.supports_fp16 else torch.float32
+                    )
+                    self.stt_model_loaded = True
+                    print("✅ STT Model loaded successfully.")
+                except Exception as e:
+                    print(f"❌ Failed to lazy load Whisper model: {e}")
+                    return {"text": "STT Model failed to load", "language": "unknown", "error": str(e)}
+            else:
+                print(f"❌ CRITICAL: Whisper model path not found at: {self.stt_path}")
+                return {"text": "STT Model not found", "language": "unknown"}
         
         import io
         import soundfile as sf
@@ -194,21 +203,23 @@ class AudioService:
             
             # WHISPER TRANSCRIBE
             print("DEBUG: Starting Whisper transcription...")
-            result = self.stt_model.transcribe(
+            
+            # Use the transformers pipeline
+            # generate_kwargs can be used for beam search etc.
+            result = self.stt_pipeline(
                 temp_path,
-                language=None, # Auto-detect
-                task="transcribe",
-                fp16=False,
-                beam_size=5,
-                best_of=5,
-                temperature=0.0
+                generate_kwargs={"language": language_hint} if language_hint else None
             )
             
             transcription = result["text"].strip()
-            detected_language = result.get("language", "unknown")
+            
+            # Transformers pipeline simple output doesn't always include language
+            # We will use the hint or default to unknown if not returned
+            # Some advanced usage returns chunks which might have language
+            detected_language = language_hint if language_hint else "en" # Fallback
             
             print(f"DEBUG: Transcription result: '{transcription}'")
-            print(f"DEBUG: Language detected: {detected_language}")
+            print(f"DEBUG: Language used: {detected_language}")
             
             return {
                 "text": transcription,

@@ -5,6 +5,7 @@ pydantic>=2.0.0
 pydantic-settings>=2.1.0
 python-multipart
 python-dotenv
+email-validator
 
 # Database
 sqlalchemy>=2.0.0
@@ -26,12 +27,16 @@ openai-whisper>=20231117
 torch>=2.0.0
 transformers>=4.36.0
 
+
 # Audio Processing
 soundfile>=0.12.1
 pydub>=0.25.1
+pyttsx3>=2.90
 
 # Memory & Vector Storage
 memori
 
 # Utilities
 requests>=2.31.0
+python-docx>=0.8.11
+pypdf>=3.17.0

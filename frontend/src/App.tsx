@@ -11,6 +11,8 @@ import Dashboard from "./pages/Dashboard";
 import BlindMode from "./pages/BlindMode";
 import LearnMode from "./pages/LearnMode";
 import Flowchart from "./pages/Flowchart";
+import ExamUpload from "./pages/Exam/ExamUpload";
+import ExamSession from "./pages/Exam/ExamSession";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +32,8 @@ const App = () => (
           <Route path="/blind" element={<BlindMode />} />
           <Route path="/learn" element={<LearnMode />} />
           <Route path="/flowchart" element={<Flowchart />} />
+          <Route path="/exam/upload" element={<ExamUpload />} />
+          <Route path="/exam/start" element={<ExamSession />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

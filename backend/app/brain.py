@@ -52,8 +52,8 @@ class Brain:
         
         --- OUTPUT GUIDELINES ---
         - **Structure**: Use clear, concise PARAGRAPHS for explanations.
-        - **Lists**: Use BULLET POINTS for features, steps, or lists.
-        - **Formatting**: Do NOT use asterisks `*` for bolding heavily. Use it very sparingly or not at all.
+        - **Lists**: Use standard numbered (1., 2.) or bulleted (-) lists.
+        - **Formatting**: DO NOT use markdown bolding (`**text**`) or italics (`*text*`). Ensure no asterisks `*` appear before or after words for emphasis.
         - **Tone**: Natural and conversational, not robotic.
         - **Layout**: Break text into readable chunks.
         """

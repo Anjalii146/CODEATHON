@@ -65,9 +65,9 @@ const Landing = () => {
               that adapts to your unique learning needs.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
-              <Link to="/signup">
+              <Link to="/dashboard">
                 <Button variant="hero" size="xl">
-                  Start Learning Free
+                  Start Learning (Guest)
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </Link>
@@ -135,9 +135,9 @@ const Landing = () => {
               Join thousands of learners who are already experiencing
               barrier-free education with DrishtiKosh
             </p>
-            <Link to="/signup">
+            <Link to="/dashboard">
               <Button variant="glow" size="xl">
-                Get Started Now
+                Continue as Guest
                 <ArrowRight className="w-5 h-5" />
               </Button>
             </Link>

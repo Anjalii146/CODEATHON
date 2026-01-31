@@ -52,9 +52,12 @@ dist-ssr/
 
 # Secrets & Credentials
 backend/secrets/
+backend/credentials/
 .env
 *.key
 *.pem
+*.json_key
+!backend/video_links.json
 
 # Local Models & Data (Large files)
 backend/models_data/
@@ -77,3 +80,8 @@ test_*.py
 backend/check_voices.py
 backend/verify_gcp_tts.py
 backend/test_inputs/
+backend/debug_auth.py
+backend/test_exam.txt
+backend/text_voice_loop.py
+backend/trigger_upload.py
+backend/backend/

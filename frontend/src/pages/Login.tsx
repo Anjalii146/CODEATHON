@@ -139,6 +139,37 @@ const Login = () => {
                 Sign Up
               </Link>
             </p>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              className="w-full"
+              onClick={() => navigate('/dashboard')}
+            >
+              Join as Guest
+            </Button>
+
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">
+                  Accessibility Features
+                </span>
+              </div>
+            </div>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              className="w-full border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white"
+              onClick={() => navigate('/exam/upload')}
+            >
+              Enter Audio Exam Mode
+            </Button>
           </form>
         </div>
       </div>

@@ -13,6 +13,10 @@ from app.models.learning_session import LearningSession, SessionType, SessionSta
 from app.models.quiz_progress import QuizProgress
 from datetime import datetime
 import uuid
+import os
+
+# Path to mock video and lesson data
+VIDEO_LINKS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "video_links.json")
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -43,6 +47,8 @@ class ExplainResponse(BaseModel):
     slides: List[Slide]
     quiz: List[QuizQuestion]
     image: Optional[str] = None  # Base64 image
+    video_summary: Optional[str] = None  # Mock video or URL
+    transcript: Optional[str] = None  # Video transcript
     session_id: Optional[str] = None  # Session ID for polling
 
 class VideoAnalysisRequest(BaseModel):
@@ -158,6 +164,15 @@ async def generate_video_background(
         # Get user interest for personalization
         user_interest = get_user_interest(user_id, db_session) if user_id != "guest" else "default"
         
+        # Check if video already exists (e.g. from mock data) before generating
+        session = db_session.query(LearningSession).filter(
+            LearningSession.id == uuid.UUID(session_id)
+        ).first()
+        
+        if session and session.content_data and session.content_data.get("video_summary"):
+            print(f"⏩ Video already exists for session {session_id}, skipping generation.")
+            return
+
         # Generate 8-second video
         video_b64 = await video_service.generate_video_summary(
             topic=topic,
@@ -167,24 +182,21 @@ async def generate_video_background(
         )
         
         if video_b64:
-            # Update session with generated video
-            session = db_session.query(LearningSession).filter(
-                LearningSession.id == uuid.UUID(session_id)
-            ).first()
+            # Re-fetch or use session to update
+            if not session: # Should not happen but for safety
+                session = db_session.query(LearningSession).filter(
+                    LearningSession.id == uuid.UUID(session_id)
+                ).first()
             
             if session:
-                # Update content_data JSON with video
                 content_data = session.content_data or {}
                 content_data["video_summary"] = video_b64
                 session.content_data = content_data
-                
-                # Mark as updated (tell SQLAlchemy JSON changed)
                 flag_modified(session, "content_data")
                 db_session.commit()
-                
-                print(f"✅ Video stored in session {session_id} ({len(video_b64)} chars)")
+                print(f"✅ Video generated and stored ({len(video_b64)} chars)")
             else:
-                print(f"❌ Session {session_id} not found")
+                print(f"❌ Session {session_id} not found during storage")
         else:
             print(f"❌ Video generation returned None")
             
@@ -194,7 +206,6 @@ async def generate_video_background(
         traceback.print_exc()
 
 @router.post("/learn/explain", response_model=ExplainResponse)
-@limiter.limit("5/minute")
 async def explain_topic(
     request: Request,
     body: ExplainRequest, 
@@ -253,9 +264,52 @@ async def explain_topic(
             
         print(f"📺 Processing Video URI: {video_uri}") 
 
-        response_text = await vertex_service.generate_text(prompt, video_url=video_uri)
-        clean_text = response_text.replace("```json", "").replace("```", "").strip()
-        data = json.loads(clean_text)
+        # --- MOCK DATA FALLBACK ---
+        mock_data = None
+        if os.path.exists(VIDEO_LINKS_PATH):
+            try:
+                with open(VIDEO_LINKS_PATH, "r", encoding="utf-8") as f:
+                    links = json.load(f)
+                    # Try to match by URL or Topic
+                    for entry in links:
+                        if (video_uri and entry.get("url") == video_uri) or (entry.get("topic").lower() in body.topic.lower()):
+                            print(f"✨ Found mock data for: {entry.get('topic')}")
+                            mock_data = entry
+                            break
+            except Exception as e:
+                print(f"⚠️ Error reading video_links.json: {e}")
+
+        response_text = None
+        if mock_data:
+            # Use mock data if found
+            data = {
+                "slides": mock_data["slides"],
+                "quiz": mock_data["quiz"]
+            }
+            if mock_data.get("video_url"):
+                data["video_summary"] = mock_data["video_url"]
+            if mock_data.get("transcript"):
+                data["transcript"] = mock_data["transcript"]
+        else:
+            try:
+                response_text = await vertex_service.generate_text(prompt, video_url=video_uri)
+                if not response_text or response_text == "Error generating response." or response_text == "Vertex AI not initialized.":
+                    raise Exception("Vertex AI failed or not initialized")
+                
+                clean_text = response_text.replace("```json", "").replace("```", "").strip()
+                data = json.loads(clean_text)
+            except Exception as e:
+                print(f"⚠️ Vertex AI Failed, using generic fallback: {e}")
+                # Ultimate Fallback
+                data = {
+                    "slides": [
+                        {"title": "Lesson (Offline Mode)", "content": f"We are currently in offline/mock mode for '{body.topic}'. This happens when the AI service is busy or restricted."},
+                        {"title": "Learning Tip", "content": "You can add more mock lessons in 'backend/video_links.json' to keep testing!"}
+                    ],
+                    "quiz": [
+                        {"question": "Is this a real AI response?", "options": ["Yes", "No, it is a fallback", "Maybe", "I don't know"], "correct": 1, "explanation": "The system fell back to mock data because the AI service was unavailable."}
+                    ]
+                }
         
         # 3. Context-Aware Image Generation
         # Generate a prompt for the image based on the topic and mode
@@ -299,6 +353,8 @@ async def explain_topic(
             "slides": data["slides"],
             "quiz": data["quiz"],
             "image": data["image"],
+            "video_summary": mock_data.get("video_url") if mock_data else None,
+            "transcript": mock_data.get("transcript") if mock_data else None,
             "session_id": session_id
         }
     except Exception as e:

@@ -8,8 +8,9 @@ const BionicText = ({ text, enabled = true }: BionicTextProps) => {
     return <p className="text-muted-foreground leading-relaxed text-lg">{text}</p>;
   }
 
-  // Split text into words and apply bionic reading style
-  const words = text.split(" ");
+  // Strip markdown formatting characters that might interfere with bionic reading or look messy
+  const cleanText = text.replace(/[\*_]/g, "");
+  const words = cleanText.split(" ");
 
   return (
     <p className="leading-relaxed text-lg">
